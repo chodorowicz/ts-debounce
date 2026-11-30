@@ -55,7 +55,14 @@ export function debounce<Args extends any[], F extends (...args: Args) => any>(
         timeoutId = undefined;
         lastInvokeTime = Date.now();
         if (!isImmediate) {
-          const result = func.apply(context, args);
+          let result;
+          try {
+            result = func.apply(context, args);
+          } catch (error) {
+            promises.forEach(({ reject }) => reject(error));
+            promises = [];
+            return;
+          }
           callback && callback(result);
           promises.forEach(({ resolve }) => resolve(result));
           promises = [];
