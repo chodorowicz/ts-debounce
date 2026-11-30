@@ -3,7 +3,7 @@
   "version": "5.0.1",
   "description": "TypeScript implementation of debounce",
   "main": "dist/src/index.js",
-  "module": "dist/src/index.esm.js",
+  "module": "dist/src/index.esm.mjs",
   "types": "dist/src/index.d.ts",
   "author": {
     "name": "Jakub Chodorowicz",
