@@ -177,6 +177,19 @@ describe("debounce", () => {
       await expect(promise).resolves.toEqual(12345);
     });
 
+    test("it rejects the returned promise when the debounced function throws", async () => {
+      const error = new Error("negative");
+      const func = jest.fn(() => {
+        throw error;
+      });
+      const debouncedFunction = debounce(func, 100);
+
+      const result = debouncedFunction();
+      jest.advanceTimersByTime(100);
+
+      await expect(result).rejects.toBe(error);
+    });
+
     test("it properly rejects after debounced function is cancelled", async () => {
       const func = jest.fn();
       const debouncedFunction = debounce(func, 100);
